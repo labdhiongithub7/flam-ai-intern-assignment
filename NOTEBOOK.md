@@ -240,3 +240,32 @@ dated day 10 so the fallback has 11 days.
 Committed in phases: specs → partA code → partA results/memo → partB → partC.
 Still to write: this notebook's tail (publishing), `AI_USAGE.md`, `README.md`,
 `DEFENSE_PREP.md`, and the repo publication itself.
+
+---
+
+## 23:13 — Looked at the figures instead of trusting them
+
+The second figure (multiplier vs English, by tokenizer and denominator) had twelve
+series and a three-column legend inside the axes. Looking at the rendered PNG: the
+legend sat on top of the tallest bar (gpt2 Malayalam, 22.2× per word), and the bar
+was clipped by the y-limit. The numbers were right and the chart was unreadable —
+the kind of thing that only shows up if you look.
+
+Fixed: two panels sharing a y-axis (per sentence | per word), one legend outside
+the axes, y-limit set to the data. Re-rendered and looked again.
+
+## 23:14 — End-to-end reproducibility check
+
+Ran `bash run_all.sh` from a clean tree: corpus build (cached tarball), audit,
+corrected analysis, render, capacity. 33 s, exit 0, and `git status` clean
+afterwards — every committed result file reproduces byte-identically from the
+scripts. That is also the honest answer to the defense drill "run it again for
+me": the pipeline is deterministic (fixed bootstrap seed, fixed corpus).
+
+## 23:15 — Publishing
+
+Repo created: `labdhiongithub7/flam-ai-intern-assignment` (public). Push is not
+possible from this environment: GitHub requires sudo-mode identity confirmation to
+add an SSH key or token, and the code goes to a college inbox that is not connected
+here. The commits are staged locally and ready; the push is the only remaining step,
+and it is recorded as such rather than described as done.
