@@ -136,25 +136,26 @@ def make_figures(rows, ratios, outdir):
     fig.savefig(os.path.join(outdir, "tokens_per_sentence.png"), dpi=160)
     plt.close(fig)
 
-    # fig 2: the multiplier vs English depends on both tokenizer and denominator
-    fig, ax = plt.subplots(figsize=(9, 4.6))
-    dens = [("per_sentence", "tokens / parallel sentence"),
-            ("per_word", "tokens / whitespace word")]
-    w = 0.8 / (len(dens) * len(tokenizers))
-    idx = 0
-    for dname, dlabel in dens:
-        for t in tokenizers:
+    # fig 2: the multiplier vs English depends on both tokenizer and denominator.
+    # Two panels sharing a y-axis; one legend per panel, outside the axes, so no
+    # bar is ever hidden behind it.
+    fig, axes = plt.subplots(1, 2, figsize=(11, 4.8), sharey=True)
+    panels = [("per_sentence", "tokens / parallel sentence"),
+              ("per_word", "tokens / whitespace word")]
+    for ax, (dname, dlabel) in zip(axes, panels):
+        w = 0.8 / len(tokenizers)
+        for i, t in enumerate(tokenizers):
             vals = [ratios["by_tokenizer"][t]["multiplier_vs_eng"][l][dname] for l in langs[1:]]
-            ax.bar([x + idx * w for x in range(len(langs) - 1)], vals, width=w,
-                   label=f"{t} / {dlabel}", alpha=0.9 if dname == "per_sentence" else 0.45)
-            idx += 1
-    ax.set_xticks([x + 0.4 for x in range(len(langs) - 1)])
-    ax.set_xticklabels([LANG_NAMES[l] for l in langs[1:]])
-    ax.axhline(1.0, color="black", linewidth=0.8)
-    ax.set_ylabel("cost multiplier vs English")
-    ax.set_title("Multiplier vs English: moves with the tokenizer and with the denominator")
-    ax.legend(fontsize=6.5, ncol=3)
-    ax.spines[["top", "right"]].set_visible(False)
+            ax.bar([x + i * w for x in range(len(langs) - 1)], vals, width=w, label=t)
+        ax.set_xticks([x + 0.4 - w / 2 for x in range(len(langs) - 1)])
+        ax.set_xticklabels([LANG_NAMES[l] for l in langs[1:]])
+        ax.set_title(dlabel, fontsize=10)
+        ax.axhline(1.0, color="black", linewidth=0.8)
+        ax.spines[["top", "right"]].set_visible(False)
+        ax.set_ylim(0, 24)
+    axes[0].set_ylabel("cost multiplier vs English")
+    axes[0].legend(fontsize=7.5, title="tokenizer", title_fontsize=7.5)
+    fig.suptitle("Multiplier vs English: the denominator changes the answer", fontsize=11)
     fig.tight_layout()
     fig.savefig(os.path.join(outdir, "multiplier_by_tokenizer_and_denominator.png"), dpi=160)
     plt.close(fig)
