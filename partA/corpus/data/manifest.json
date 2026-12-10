@@ -1,0 +1,104 @@
+{
+  "source": "https://dl.fbaipublicfiles.com/nllb/flores200_dataset.tar.gz",
+  "source_sha256": "b8b0b76783024b85797e5cc75064eb83fc5288b41e9654dabc7be6ae944011f6",
+  "license_note": "FLORES-200, CC-BY-SA 4.0 (see FLORES README)",
+  "preprocessing": [
+    "strip whitespace per line",
+    "drop empty lines",
+    "no NFC/NFD normalisation, no lowercasing, no punctuation stripping"
+  ],
+  "splits": {
+    "devtest": {
+      "languages": {
+        "eng": {
+          "flores_code": "eng_Latn",
+          "file": "devtest.eng.txt",
+          "sentences": 1012,
+          "chars": 131966,
+          "utf8_bytes": 132096
+        },
+        "hin": {
+          "flores_code": "hin_Deva",
+          "file": "devtest.hin.txt",
+          "sentences": 1012,
+          "chars": 131058,
+          "utf8_bytes": 337073
+        },
+        "kan": {
+          "flores_code": "kan_Knda",
+          "file": "devtest.kan.txt",
+          "sentences": 1012,
+          "chars": 138040,
+          "utf8_bytes": 375380
+        },
+        "tam": {
+          "flores_code": "tam_Taml",
+          "file": "devtest.tam.txt",
+          "sentences": 1012,
+          "chars": 154133,
+          "utf8_bytes": 421641
+        },
+        "tel": {
+          "flores_code": "tel_Telu",
+          "file": "devtest.tel.txt",
+          "sentences": 1012,
+          "chars": 132470,
+          "utf8_bytes": 353676
+        },
+        "mal": {
+          "flores_code": "mal_Mlym",
+          "file": "devtest.mal.txt",
+          "sentences": 1012,
+          "chars": 149336,
+          "utf8_bytes": 411753
+        }
+      }
+    },
+    "dev": {
+      "languages": {
+        "eng": {
+          "flores_code": "eng_Latn",
+          "file": "dev.eng.txt",
+          "sentences": 997,
+          "chars": 125194,
+          "utf8_bytes": 125290
+        },
+        "hin": {
+          "flores_code": "hin_Deva",
+          "file": "dev.hin.txt",
+          "sentences": 997,
+          "chars": 125366,
+          "utf8_bytes": 322253
+        },
+        "kan": {
+          "flores_code": "kan_Knda",
+          "file": "dev.kan.txt",
+          "sentences": 997,
+          "chars": 131766,
+          "utf8_bytes": 357459
+        },
+        "tam": {
+          "flores_code": "tam_Taml",
+          "file": "dev.tam.txt",
+          "sentences": 997,
+          "chars": 146128,
+          "utf8_bytes": 398801
+        },
+        "tel": {
+          "flores_code": "tel_Telu",
+          "file": "dev.tel.txt",
+          "sentences": 997,
+          "chars": 127176,
+          "utf8_bytes": 338816
+        },
+        "mal": {
+          "flores_code": "mal_Mlym",
+          "file": "dev.mal.txt",
+          "sentences": 997,
+          "chars": 142101,
+          "utf8_bytes": 391356
+        }
+      }
+    }
+  }
+}
