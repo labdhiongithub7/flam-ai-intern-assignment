@@ -58,6 +58,15 @@ def main():
     args = ap.parse_args()
     os.makedirs(args.out, exist_ok=True)
 
+    sample_files = [os.path.join(args.sample_dir, f) for f in ("eng_sample.txt", "hin_sample.txt")]
+    missing = [f for f in sample_files if not os.path.exists(f)]
+    if missing:
+        print("SKIPPED: the starter kit is not in this checkout (see starter_kit/README.md).")
+        print("Missing:", ", ".join(missing))
+        print("A1 and A3 do not need it; this audit does, because it measures the v0 script's")
+        print("behaviour on the v0 corpora. Nothing was written.")
+        return
+
     eng = common.read_lines(os.path.join(args.sample_dir, "eng_sample.txt"))
     hin = common.read_lines(os.path.join(args.sample_dir, "hin_sample.txt"))
     S = {"eng": eng, "hin": hin}

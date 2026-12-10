@@ -1,5 +1,8 @@
 # AI_USAGE
 
+> **Status: placeholder.** Labdhi is writing this herself. Replace this file (and delete this line) before submitting.
+
+
 Required by the brief: where AI helped, and where it misled. Written plainly.
 
 > **Labdhi — read this before you submit and change anything that is not accurate

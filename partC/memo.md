@@ -1,5 +1,8 @@
 # C — Casual conversational Indic: which path, and how we would know
 
+> **Status: placeholder.** Labdhi is writing this herself. Replace this file (and delete this line) before submitting.
+
+
 ## Assumptions
 
 1. The main model is 7–8B dense, served on the one A100-80GB we are given; a LoRA

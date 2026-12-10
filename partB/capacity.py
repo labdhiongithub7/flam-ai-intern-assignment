@@ -74,6 +74,11 @@ def main():
     args = ap.parse_args()
     os.makedirs(args.out, exist_ok=True)
 
+    if not os.path.exists(args.log) or not os.path.exists(args.spec):
+        print("SKIPPED: the bench inputs are not in this checkout (see starter_kit/README.md).")
+        print("Missing:", args.log if not os.path.exists(args.log) else args.spec)
+        return
+
     R = {}
     kvpt = kv_bytes_per_token()
     R["B1_kv_bytes_per_token"] = {
