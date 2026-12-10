@@ -1,0 +1,7 @@
+tiktoken>=0.7
+transformers>=4.44
+tokenizers>=0.19
+sentencepiece>=0.2
+regex>=2024.5
+numpy>=1.26
+matplotlib>=3.8

@@ -1,0 +1,11 @@
+# Flam's starter kit is not republished here (it ships with the assignment).
+# See starter_kit/README.md for the expected layout.
+starter_kit/*
+!starter_kit/README.md
+
+# 25 MB source tarball; regenerate with partA/corpus/prepare_corpus.py
+partA/corpus/raw/
+
+__pycache__/
+*.pyc
+.DS_Store
