@@ -1,0 +1,338 @@
+{
+  "X0_reproduce": {
+    "title": "Reproduce the report's numbers with the shipped script",
+    "command": "python fertility.py --corpus eng=...eng_sample.txt --corpus hin=...hin_sample.txt --tokenizer gpt2",
+    "measured": {
+      "eng_fertility": 1.265,
+      "hin_fertility": 7.448,
+      "ratio": 5.887,
+      "eng_tok_per_char": 0.2256,
+      "hin_tok_per_char": 1.5791
+    },
+    "reported": {
+      "eng_fertility": 1.27,
+      "hin_fertility": 7.45,
+      "ratio": 5.89
+    },
+    "verdict": "reproduced"
+  },
+  "E1_empty_word_tokens": {
+    "title": "E1: empty strings counted as words (line.split(\" \"))",
+    "bug_line": "fertility.py:89  words = line.split(\" \")",
+    "sample": {
+      "eng": {
+        "fertility_v0": 1.265,
+        "fertility_fixed": 1.283,
+        "delta_pct": 1.41,
+        "extra_tokens_counted": 1,
+        "lines_affected": 1
+      },
+      "hin": {
+        "fertility_v0": 7.448,
+        "fertility_fixed": 7.598,
+        "delta_pct": 2.01,
+        "extra_tokens_counted": 1,
+        "lines_affected": 1
+      }
+    },
+    "flores": {
+      "eng": {
+        "tok_per_word_v0": 1.2348,
+        "tok_per_word_fixed": 1.2348,
+        "delta_pct": 0.0,
+        "lines_affected": 0
+      },
+      "hin": {
+        "tok_per_word_v0": 7.8158,
+        "tok_per_word_fixed": 7.8176,
+        "delta_pct": 0.023,
+        "lines_affected": 6
+      },
+      "kan": {
+        "tok_per_word_v0": 22.2981,
+        "tok_per_word_fixed": 22.8202,
+        "delta_pct": 2.342,
+        "lines_affected": 208
+      },
+      "tam": {
+        "tok_per_word_v0": 24.8994,
+        "tok_per_word_fixed": 25.0478,
+        "delta_pct": 0.596,
+        "lines_affected": 75
+      }
+    },
+    "ratio_v0": 5.888,
+    "ratio_fixed": 5.922,
+    "flores_ratio_v0": 6.33,
+    "flores_ratio_fixed": 6.331
+  },
+  "E2_mean_of_ratios": {
+    "title": "E2: mean of per-line ratios instead of ratio of sums",
+    "bug_line": "fertility.py:95  return sum(per_line_fertility) / n",
+    "sample": {
+      "eng": {
+        "mean_of_ratios": 1.265,
+        "ratio_of_sums": 1.231,
+        "delta_pct": -2.72
+      },
+      "hin": {
+        "mean_of_ratios": 7.448,
+        "ratio_of_sums": 7.525,
+        "delta_pct": 1.02
+      }
+    },
+    "flores": {
+      "eng": {
+        "mean_of_ratios": 1.287,
+        "ratio_of_sums": 1.235,
+        "delta_pct": -4.08,
+        "shortest_line_words": 7,
+        "longest_line_words": 60
+      },
+      "hin": {
+        "mean_of_ratios": 7.856,
+        "ratio_of_sums": 7.818,
+        "delta_pct": -0.49,
+        "shortest_line_words": 8,
+        "longest_line_words": 67
+      },
+      "kan": {
+        "mean_of_ratios": 22.572,
+        "ratio_of_sums": 22.82,
+        "delta_pct": 1.1,
+        "shortest_line_words": 5,
+        "longest_line_words": 45
+      },
+      "tam": {
+        "mean_of_ratios": 25.127,
+        "ratio_of_sums": 25.048,
+        "delta_pct": -0.32,
+        "shortest_line_words": 4,
+        "longest_line_words": 42
+      }
+    },
+    "sample_ratio_v0": 5.888,
+    "sample_ratio_fixed": 6.113,
+    "flores_ratio_v0": 6.104,
+    "flores_ratio_fixed": 6.33
+  },
+  "E3_lowercase": {
+    "title": "E3: line.lower() before tokenizing",
+    "bug_line": "fertility.py:87  line = line.lower()",
+    "sample": {
+      "eng": {
+        "with_lower": 1.231,
+        "without_lower": 1.247,
+        "delta_pct": 1.33,
+        "lines_changed": 3
+      },
+      "hin": {
+        "with_lower": 7.525,
+        "without_lower": 7.598,
+        "delta_pct": 0.98,
+        "lines_changed": 0
+      }
+    },
+    "flores": {
+      "eng": {
+        "with_lower": 1.235,
+        "without_lower": 1.244,
+        "delta_pct": 0.78,
+        "lines_changed": 469
+      },
+      "hin": {
+        "with_lower": 7.818,
+        "without_lower": 7.858,
+        "delta_pct": 0.51,
+        "lines_changed": 14
+      },
+      "kan": {
+        "with_lower": 22.82,
+        "without_lower": 23.02,
+        "delta_pct": 0.88,
+        "lines_changed": 29
+      },
+      "tam": {
+        "with_lower": 25.048,
+        "without_lower": 25.251,
+        "delta_pct": 0.81,
+        "lines_changed": 25
+      }
+    },
+    "sample_ratio_with_lower": 6.113,
+    "sample_ratio_without_lower": 6.093
+  },
+  "E4_codepoints": {
+    "title": "E4: len(line) is code points, not characters, and tok/char>1 is the byte-fallback signature",
+    "bug_line": "fertility.py:90  chars = len(line)",
+    "sample_hin": {
+      "tokens": 459,
+      "codepoints": 290,
+      "graphemes": 188,
+      "utf8_bytes": 764,
+      "words_ws": 61,
+      "tok_per_codepoint": 1.583,
+      "tok_per_grapheme": 2.441,
+      "tok_per_byte": 0.601,
+      "codepoints_per_word": 4.75,
+      "graphemes_per_word": 3.08
+    },
+    "byte_fallback": {
+      "gpt2_sample_hin": 0.484,
+      "gpt2_sample_eng": 0.135,
+      "gpt2_flores_hin": 0.483,
+      "gpt2_flores_kan": 0.98,
+      "cl100k_flores_hin": 0.324,
+      "o200k_flores_hin": 0.058
+    }
+  },
+  "E5_nfc": {
+    "title": "E5: NFC normalisation -- looks like it could corrupt Indic text",
+    "bug_line": "fertility.py:81  line = unicodedata.normalize(\"NFC\", line)",
+    "sample": {
+      "lines": 20,
+      "lines_changed": 0,
+      "token_delta": 0,
+      "token_delta_pct": 0.0
+    },
+    "flores": {
+      "lines": 4048,
+      "lines_changed": 102,
+      "token_delta": 176,
+      "token_delta_pct": 0.0173
+    }
+  },
+  "E6_special_tokens": {
+    "title": "E6: add_special_tokens=False -- looks like it undercounts cost",
+    "bug_line": "fertility.py:49  tok.encode(s, add_special_tokens=False)",
+    "sarvam1": {
+      "flores_eng_tokens_off": 31422,
+      "flores_eng_tokens_on": 32434,
+      "delta_per_line": 1.0,
+      "delta_pct": 3.221
+    },
+    "mt5": {
+      "flores_eng_tokens_off": 33791,
+      "flores_eng_tokens_on": 34803,
+      "delta_per_line": 1.0,
+      "delta_pct": 2.995
+    }
+  },
+  "E7_not_parallel": {
+    "title": "E7: the sample corpora are not parallel",
+    "pairs": [
+      {
+        "line": 1,
+        "eng": "Bengaluru International Airport handled record traffic in March.",
+        "hin": "मुझे सुबह की चाय बहुत पसंद है।"
+      },
+      {
+        "line": 2,
+        "eng": "The Quarterly Review meeting moved to Thursday.",
+        "hin": "बेंगलुरु में आज हल्की बारिश हो रही है।"
+      },
+      {
+        "line": 3,
+        "eng": "I bought this book yesterday from a small shop near MG Road.",
+        "hin": "यह किताब मैंने कल ही खरीदी थी।"
+      },
+      {
+        "line": 4,
+        "eng": "Children are playing cricket on the ground.",
+        "hin": "हम अगले हफ़्ते मैसूर जा रहे हैं।"
+      },
+      {
+        "line": 5,
+        "eng": "The train arrived exactly on time.",
+        "hin": "क्या तुमने खाना खा लिया?"
+      },
+      {
+        "line": 6,
+        "eng": "NASA and ISRO announced a joint mission update.",
+        "hin": "ट्रेन ठीक समय पर पहुँची।"
+      },
+      {
+        "line": 7,
+        "eng": "Please keep the books  in the cupboard.",
+        "hin": "बच्चे मैदान में क्रिकेट खेल रहे हैं।"
+      },
+      {
+        "line": 8,
+        "eng": "We are visiting Mysuru next week.",
+        "hin": "मुझे थोड़ा पानी चाहिए।"
+      },
+      {
+        "line": 9,
+        "eng": "Do you want tea or coffee?",
+        "hin": "आज दफ़्तर में बहुत काम था।"
+      },
+      {
+        "line": 10,
+        "eng": "The GPU cluster ran out of memory during the night job.",
+        "hin": "किताबें  अलमारी में रखी हैं।"
+      }
+    ],
+    "corr_wordcount_sample": 0.132,
+    "corr_wordcount_flores_eng_hin": 0.892,
+    "corr_wordcount_flores_eng_kan": 0.87
+  },
+  "E8_tokenizer_dependence": {
+    "title": "E8: 'any tokenizer will struggle' -- same script, six tokenizers",
+    "flores_hin_per_sentence": {
+      "gpt2": 198.09,
+      "cl100k": 127.81,
+      "o200k": 41.77,
+      "qwen2.5": 120.51,
+      "mt5": 52.86,
+      "sarvam1": 35.51
+    },
+    "flores_kan_per_sentence": {
+      "gpt2": 363.05,
+      "cl100k": 237.89,
+      "o200k": 52.28,
+      "qwen2.5": 188.86,
+      "mt5": 47.83,
+      "sarvam1": 37.74
+    },
+    "ratio_hin_over_eng_per_sentence": {
+      "gpt2": 7.413,
+      "cl100k": 4.759,
+      "o200k": 1.573,
+      "qwen2.5": 4.415,
+      "mt5": 1.583,
+      "sarvam1": 1.144
+    },
+    "ratio_hin_over_eng_per_word": {
+      "gpt2": 6.331,
+      "cl100k": 4.064,
+      "o200k": 1.344,
+      "qwen2.5": 3.771,
+      "mt5": 1.352,
+      "sarvam1": 0.977
+    }
+  },
+  "E9_denominator": {
+    "title": "E9: the denominator decides the routing answer",
+    "note": "Hindi vs English on FLORES devtest, per-word vs per-parallel-sentence",
+    "gpt2": {
+      "per_word": 6.331,
+      "per_sentence": 7.413,
+      "decision_flips": false
+    },
+    "cl100k": {
+      "per_word": 4.064,
+      "per_sentence": 4.759,
+      "decision_flips": false
+    },
+    "o200k": {
+      "per_word": 1.344,
+      "per_sentence": 1.573,
+      "decision_flips": false
+    },
+    "sarvam1": {
+      "per_word": 0.977,
+      "per_sentence": 1.144,
+      "decision_flips": true
+    }
+  }
+}

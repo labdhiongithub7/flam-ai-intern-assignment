@@ -1,0 +1,804 @@
+{
+  "split": "devtest",
+  "sentences": 1012,
+  "by_tokenizer": {
+    "gpt2": {
+      "vocab": 50257,
+      "languages": {
+        "eng": {
+          "tokenizer": "gpt2",
+          "split": "devtest",
+          "lang": "eng",
+          "tokens_per_sentence": 26.72,
+          "tokens_per_word": 1.235,
+          "tokens_per_grapheme": 0.205,
+          "tokens_per_byte": 0.205,
+          "words_per_sentence": 21.64,
+          "graphemes_per_sentence": 130.4,
+          "bytes_per_sentence": 130.5,
+          "tokens_total": 27044
+        },
+        "hin": {
+          "tokenizer": "gpt2",
+          "split": "devtest",
+          "lang": "hin",
+          "tokens_per_sentence": 198.09,
+          "tokens_per_word": 7.818,
+          "tokens_per_grapheme": 2.332,
+          "tokens_per_byte": 0.595,
+          "words_per_sentence": 25.34,
+          "graphemes_per_sentence": 84.9,
+          "bytes_per_sentence": 333.1,
+          "tokens_total": 200467
+        },
+        "kan": {
+          "tokenizer": "gpt2",
+          "split": "devtest",
+          "lang": "kan",
+          "tokens_per_sentence": 363.05,
+          "tokens_per_word": 22.82,
+          "tokens_per_grapheme": 4.066,
+          "tokens_per_byte": 0.979,
+          "words_per_sentence": 15.91,
+          "graphemes_per_sentence": 89.3,
+          "bytes_per_sentence": 370.9,
+          "tokens_total": 367405
+        },
+        "tam": {
+          "tokenizer": "gpt2",
+          "split": "devtest",
+          "lang": "tam",
+          "tokens_per_sentence": 415.19,
+          "tokens_per_word": 25.048,
+          "tokens_per_grapheme": 4.213,
+          "tokens_per_byte": 0.997,
+          "words_per_sentence": 16.58,
+          "graphemes_per_sentence": 98.5,
+          "bytes_per_sentence": 416.6,
+          "tokens_total": 420177
+        },
+        "tel": {
+          "tokenizer": "gpt2",
+          "split": "devtest",
+          "lang": "tel",
+          "tokens_per_sentence": 346.6,
+          "tokens_per_word": 20.709,
+          "tokens_per_grapheme": 4.581,
+          "tokens_per_byte": 0.992,
+          "words_per_sentence": 16.74,
+          "graphemes_per_sentence": 75.7,
+          "bytes_per_sentence": 349.5,
+          "tokens_total": 350763
+        },
+        "mal": {
+          "tokenizer": "gpt2",
+          "split": "devtest",
+          "lang": "mal",
+          "tokens_per_sentence": 405.13,
+          "tokens_per_word": 27.461,
+          "tokens_per_grapheme": 5.162,
+          "tokens_per_byte": 0.996,
+          "words_per_sentence": 14.75,
+          "graphemes_per_sentence": 78.5,
+          "bytes_per_sentence": 406.9,
+          "tokens_total": 409995
+        }
+      },
+      "multiplier_vs_eng": {
+        "eng": {
+          "per_sentence": 1.0,
+          "per_sentence_ci95": [
+            1.0,
+            1.0
+          ],
+          "per_word": 1.0
+        },
+        "hin": {
+          "per_sentence": 7.414,
+          "per_sentence_ci95": [
+            7.204,
+            7.636
+          ],
+          "per_word": 6.33
+        },
+        "kan": {
+          "per_sentence": 13.587,
+          "per_sentence_ci95": [
+            13.198,
+            13.995
+          ],
+          "per_word": 18.478
+        },
+        "tam": {
+          "per_sentence": 15.539,
+          "per_sentence_ci95": [
+            15.085,
+            16.003
+          ],
+          "per_word": 20.282
+        },
+        "tel": {
+          "per_sentence": 12.972,
+          "per_sentence_ci95": [
+            12.6,
+            13.364
+          ],
+          "per_word": 16.768
+        },
+        "mal": {
+          "per_sentence": 15.162,
+          "per_sentence_ci95": [
+            14.722,
+            15.621
+          ],
+          "per_word": 22.236
+        }
+      }
+    },
+    "cl100k": {
+      "vocab": 100277,
+      "languages": {
+        "eng": {
+          "tokenizer": "cl100k",
+          "split": "devtest",
+          "lang": "eng",
+          "tokens_per_sentence": 26.86,
+          "tokens_per_word": 1.241,
+          "tokens_per_grapheme": 0.206,
+          "tokens_per_byte": 0.206,
+          "words_per_sentence": 21.64,
+          "graphemes_per_sentence": 130.4,
+          "bytes_per_sentence": 130.5,
+          "tokens_total": 27182
+        },
+        "hin": {
+          "tokenizer": "cl100k",
+          "split": "devtest",
+          "lang": "hin",
+          "tokens_per_sentence": 127.81,
+          "tokens_per_word": 5.044,
+          "tokens_per_grapheme": 1.505,
+          "tokens_per_byte": 0.384,
+          "words_per_sentence": 25.34,
+          "graphemes_per_sentence": 84.9,
+          "bytes_per_sentence": 333.1,
+          "tokens_total": 129348
+        },
+        "kan": {
+          "tokenizer": "cl100k",
+          "split": "devtest",
+          "lang": "kan",
+          "tokens_per_sentence": 237.89,
+          "tokens_per_word": 14.953,
+          "tokens_per_grapheme": 2.664,
+          "tokens_per_byte": 0.641,
+          "words_per_sentence": 15.91,
+          "graphemes_per_sentence": 89.3,
+          "bytes_per_sentence": 370.9,
+          "tokens_total": 240742
+        },
+        "tam": {
+          "tokenizer": "cl100k",
+          "split": "devtest",
+          "lang": "tam",
+          "tokens_per_sentence": 205.31,
+          "tokens_per_word": 12.386,
+          "tokens_per_grapheme": 2.083,
+          "tokens_per_byte": 0.493,
+          "words_per_sentence": 16.58,
+          "graphemes_per_sentence": 98.5,
+          "bytes_per_sentence": 416.6,
+          "tokens_total": 207772
+        },
+        "tel": {
+          "tokenizer": "cl100k",
+          "split": "devtest",
+          "lang": "tel",
+          "tokens_per_sentence": 222.59,
+          "tokens_per_word": 13.299,
+          "tokens_per_grapheme": 2.942,
+          "tokens_per_byte": 0.637,
+          "words_per_sentence": 16.74,
+          "graphemes_per_sentence": 75.7,
+          "bytes_per_sentence": 349.5,
+          "tokens_total": 225263
+        },
+        "mal": {
+          "tokenizer": "cl100k",
+          "split": "devtest",
+          "lang": "mal",
+          "tokens_per_sentence": 240.05,
+          "tokens_per_word": 16.271,
+          "tokens_per_grapheme": 3.059,
+          "tokens_per_byte": 0.59,
+          "words_per_sentence": 14.75,
+          "graphemes_per_sentence": 78.5,
+          "bytes_per_sentence": 406.9,
+          "tokens_total": 242932
+        }
+      },
+      "multiplier_vs_eng": {
+        "eng": {
+          "per_sentence": 1.0,
+          "per_sentence_ci95": [
+            1.0,
+            1.0
+          ],
+          "per_word": 1.0
+        },
+        "hin": {
+          "per_sentence": 4.758,
+          "per_sentence_ci95": [
+            4.623,
+            4.901
+          ],
+          "per_word": 4.064
+        },
+        "kan": {
+          "per_sentence": 8.857,
+          "per_sentence_ci95": [
+            8.602,
+            9.128
+          ],
+          "per_word": 12.049
+        },
+        "tam": {
+          "per_sentence": 7.644,
+          "per_sentence_ci95": [
+            7.425,
+            7.871
+          ],
+          "per_word": 9.981
+        },
+        "tel": {
+          "per_sentence": 8.287,
+          "per_sentence_ci95": [
+            8.048,
+            8.533
+          ],
+          "per_word": 10.716
+        },
+        "mal": {
+          "per_sentence": 8.937,
+          "per_sentence_ci95": [
+            8.678,
+            9.212
+          ],
+          "per_word": 13.111
+        }
+      }
+    },
+    "o200k": {
+      "vocab": 200019,
+      "languages": {
+        "eng": {
+          "tokenizer": "o200k",
+          "split": "devtest",
+          "lang": "eng",
+          "tokens_per_sentence": 26.55,
+          "tokens_per_word": 1.227,
+          "tokens_per_grapheme": 0.204,
+          "tokens_per_byte": 0.203,
+          "words_per_sentence": 21.64,
+          "graphemes_per_sentence": 130.4,
+          "bytes_per_sentence": 130.5,
+          "tokens_total": 26873
+        },
+        "hin": {
+          "tokenizer": "o200k",
+          "split": "devtest",
+          "lang": "hin",
+          "tokens_per_sentence": 41.77,
+          "tokens_per_word": 1.649,
+          "tokens_per_grapheme": 0.492,
+          "tokens_per_byte": 0.125,
+          "words_per_sentence": 25.34,
+          "graphemes_per_sentence": 84.9,
+          "bytes_per_sentence": 333.1,
+          "tokens_total": 42276
+        },
+        "kan": {
+          "tokenizer": "o200k",
+          "split": "devtest",
+          "lang": "kan",
+          "tokens_per_sentence": 52.28,
+          "tokens_per_word": 3.286,
+          "tokens_per_grapheme": 0.585,
+          "tokens_per_byte": 0.141,
+          "words_per_sentence": 15.91,
+          "graphemes_per_sentence": 89.3,
+          "bytes_per_sentence": 370.9,
+          "tokens_total": 52904
+        },
+        "tam": {
+          "tokenizer": "o200k",
+          "split": "devtest",
+          "lang": "tam",
+          "tokens_per_sentence": 52.57,
+          "tokens_per_word": 3.171,
+          "tokens_per_grapheme": 0.533,
+          "tokens_per_byte": 0.126,
+          "words_per_sentence": 16.58,
+          "graphemes_per_sentence": 98.5,
+          "bytes_per_sentence": 416.6,
+          "tokens_total": 53199
+        },
+        "tel": {
+          "tokenizer": "o200k",
+          "split": "devtest",
+          "lang": "tel",
+          "tokens_per_sentence": 51.23,
+          "tokens_per_word": 3.061,
+          "tokens_per_grapheme": 0.677,
+          "tokens_per_byte": 0.147,
+          "words_per_sentence": 16.74,
+          "graphemes_per_sentence": 75.7,
+          "bytes_per_sentence": 349.5,
+          "tokens_total": 51849
+        },
+        "mal": {
+          "tokenizer": "o200k",
+          "split": "devtest",
+          "lang": "mal",
+          "tokens_per_sentence": 51.96,
+          "tokens_per_word": 3.522,
+          "tokens_per_grapheme": 0.662,
+          "tokens_per_byte": 0.128,
+          "words_per_sentence": 14.75,
+          "graphemes_per_sentence": 78.5,
+          "bytes_per_sentence": 406.9,
+          "tokens_total": 52584
+        }
+      },
+      "multiplier_vs_eng": {
+        "eng": {
+          "per_sentence": 1.0,
+          "per_sentence_ci95": [
+            1.0,
+            1.0
+          ],
+          "per_word": 1.0
+        },
+        "hin": {
+          "per_sentence": 1.573,
+          "per_sentence_ci95": [
+            1.527,
+            1.62
+          ],
+          "per_word": 1.344
+        },
+        "kan": {
+          "per_sentence": 1.969,
+          "per_sentence_ci95": [
+            1.912,
+            2.03
+          ],
+          "per_word": 2.678
+        },
+        "tam": {
+          "per_sentence": 1.98,
+          "per_sentence_ci95": [
+            1.922,
+            2.04
+          ],
+          "per_word": 2.584
+        },
+        "tel": {
+          "per_sentence": 1.93,
+          "per_sentence_ci95": [
+            1.874,
+            1.987
+          ],
+          "per_word": 2.495
+        },
+        "mal": {
+          "per_sentence": 1.957,
+          "per_sentence_ci95": [
+            1.898,
+            2.017
+          ],
+          "per_word": 2.87
+        }
+      }
+    },
+    "qwen2.5": {
+      "vocab": 151643,
+      "languages": {
+        "eng": {
+          "tokenizer": "qwen2.5",
+          "split": "devtest",
+          "lang": "eng",
+          "tokens_per_sentence": 27.29,
+          "tokens_per_word": 1.261,
+          "tokens_per_grapheme": 0.209,
+          "tokens_per_byte": 0.209,
+          "words_per_sentence": 21.64,
+          "graphemes_per_sentence": 130.4,
+          "bytes_per_sentence": 130.5,
+          "tokens_total": 27621
+        },
+        "hin": {
+          "tokenizer": "qwen2.5",
+          "split": "devtest",
+          "lang": "hin",
+          "tokens_per_sentence": 120.51,
+          "tokens_per_word": 4.756,
+          "tokens_per_grapheme": 1.419,
+          "tokens_per_byte": 0.362,
+          "words_per_sentence": 25.34,
+          "graphemes_per_sentence": 84.9,
+          "bytes_per_sentence": 333.1,
+          "tokens_total": 121957
+        },
+        "kan": {
+          "tokenizer": "qwen2.5",
+          "split": "devtest",
+          "lang": "kan",
+          "tokens_per_sentence": 188.86,
+          "tokens_per_word": 11.871,
+          "tokens_per_grapheme": 2.115,
+          "tokens_per_byte": 0.509,
+          "words_per_sentence": 15.91,
+          "graphemes_per_sentence": 89.3,
+          "bytes_per_sentence": 370.9,
+          "tokens_total": 191127
+        },
+        "tam": {
+          "tokenizer": "qwen2.5",
+          "split": "devtest",
+          "lang": "tam",
+          "tokens_per_sentence": 166.83,
+          "tokens_per_word": 10.064,
+          "tokens_per_grapheme": 1.693,
+          "tokens_per_byte": 0.4,
+          "words_per_sentence": 16.58,
+          "graphemes_per_sentence": 98.5,
+          "bytes_per_sentence": 416.6,
+          "tokens_total": 168828
+        },
+        "tel": {
+          "tokenizer": "qwen2.5",
+          "split": "devtest",
+          "lang": "tel",
+          "tokens_per_sentence": 190.88,
+          "tokens_per_word": 11.404,
+          "tokens_per_grapheme": 2.523,
+          "tokens_per_byte": 0.546,
+          "words_per_sentence": 16.74,
+          "graphemes_per_sentence": 75.7,
+          "bytes_per_sentence": 349.5,
+          "tokens_total": 193169
+        },
+        "mal": {
+          "tokenizer": "qwen2.5",
+          "split": "devtest",
+          "lang": "mal",
+          "tokens_per_sentence": 197.22,
+          "tokens_per_word": 13.368,
+          "tokens_per_grapheme": 2.513,
+          "tokens_per_byte": 0.485,
+          "words_per_sentence": 14.75,
+          "graphemes_per_sentence": 78.5,
+          "bytes_per_sentence": 406.9,
+          "tokens_total": 199583
+        }
+      },
+      "multiplier_vs_eng": {
+        "eng": {
+          "per_sentence": 1.0,
+          "per_sentence_ci95": [
+            1.0,
+            1.0
+          ],
+          "per_word": 1.0
+        },
+        "hin": {
+          "per_sentence": 4.416,
+          "per_sentence_ci95": [
+            4.288,
+            4.552
+          ],
+          "per_word": 3.772
+        },
+        "kan": {
+          "per_sentence": 6.92,
+          "per_sentence_ci95": [
+            6.716,
+            7.134
+          ],
+          "per_word": 9.414
+        },
+        "tam": {
+          "per_sentence": 6.113,
+          "per_sentence_ci95": [
+            5.935,
+            6.295
+          ],
+          "per_word": 7.981
+        },
+        "tel": {
+          "per_sentence": 6.995,
+          "per_sentence_ci95": [
+            6.791,
+            7.207
+          ],
+          "per_word": 9.044
+        },
+        "mal": {
+          "per_sentence": 7.227,
+          "per_sentence_ci95": [
+            7.015,
+            7.453
+          ],
+          "per_word": 10.601
+        }
+      }
+    },
+    "mt5": {
+      "vocab": 250100,
+      "languages": {
+        "eng": {
+          "tokenizer": "mt5",
+          "split": "devtest",
+          "lang": "eng",
+          "tokens_per_sentence": 33.39,
+          "tokens_per_word": 1.543,
+          "tokens_per_grapheme": 0.256,
+          "tokens_per_byte": 0.256,
+          "words_per_sentence": 21.64,
+          "graphemes_per_sentence": 130.4,
+          "bytes_per_sentence": 130.5,
+          "tokens_total": 33791
+        },
+        "hin": {
+          "tokenizer": "mt5",
+          "split": "devtest",
+          "lang": "hin",
+          "tokens_per_sentence": 52.86,
+          "tokens_per_word": 2.086,
+          "tokens_per_grapheme": 0.622,
+          "tokens_per_byte": 0.159,
+          "words_per_sentence": 25.34,
+          "graphemes_per_sentence": 84.9,
+          "bytes_per_sentence": 333.1,
+          "tokens_total": 53495
+        },
+        "kan": {
+          "tokenizer": "mt5",
+          "split": "devtest",
+          "lang": "kan",
+          "tokens_per_sentence": 47.83,
+          "tokens_per_word": 3.007,
+          "tokens_per_grapheme": 0.536,
+          "tokens_per_byte": 0.129,
+          "words_per_sentence": 15.91,
+          "graphemes_per_sentence": 89.3,
+          "bytes_per_sentence": 370.9,
+          "tokens_total": 48408
+        },
+        "tam": {
+          "tokenizer": "mt5",
+          "split": "devtest",
+          "lang": "tam",
+          "tokens_per_sentence": 42.12,
+          "tokens_per_word": 2.541,
+          "tokens_per_grapheme": 0.427,
+          "tokens_per_byte": 0.101,
+          "words_per_sentence": 16.58,
+          "graphemes_per_sentence": 98.5,
+          "bytes_per_sentence": 416.6,
+          "tokens_total": 42627
+        },
+        "tel": {
+          "tokenizer": "mt5",
+          "split": "devtest",
+          "lang": "tel",
+          "tokens_per_sentence": 47.08,
+          "tokens_per_word": 2.813,
+          "tokens_per_grapheme": 0.622,
+          "tokens_per_byte": 0.135,
+          "words_per_sentence": 16.74,
+          "graphemes_per_sentence": 75.7,
+          "bytes_per_sentence": 349.5,
+          "tokens_total": 47647
+        },
+        "mal": {
+          "tokenizer": "mt5",
+          "split": "devtest",
+          "lang": "mal",
+          "tokens_per_sentence": 45.14,
+          "tokens_per_word": 3.059,
+          "tokens_per_grapheme": 0.575,
+          "tokens_per_byte": 0.111,
+          "words_per_sentence": 14.75,
+          "graphemes_per_sentence": 78.5,
+          "bytes_per_sentence": 406.9,
+          "tokens_total": 45677
+        }
+      },
+      "multiplier_vs_eng": {
+        "eng": {
+          "per_sentence": 1.0,
+          "per_sentence_ci95": [
+            1.0,
+            1.0
+          ],
+          "per_word": 1.0
+        },
+        "hin": {
+          "per_sentence": 1.583,
+          "per_sentence_ci95": [
+            1.538,
+            1.631
+          ],
+          "per_word": 1.352
+        },
+        "kan": {
+          "per_sentence": 1.432,
+          "per_sentence_ci95": [
+            1.391,
+            1.477
+          ],
+          "per_word": 1.949
+        },
+        "tam": {
+          "per_sentence": 1.261,
+          "per_sentence_ci95": [
+            1.224,
+            1.3
+          ],
+          "per_word": 1.647
+        },
+        "tel": {
+          "per_sentence": 1.41,
+          "per_sentence_ci95": [
+            1.368,
+            1.454
+          ],
+          "per_word": 1.823
+        },
+        "mal": {
+          "per_sentence": 1.352,
+          "per_sentence_ci95": [
+            1.311,
+            1.393
+          ],
+          "per_word": 1.983
+        }
+      }
+    },
+    "sarvam1": {
+      "vocab": 68096,
+      "languages": {
+        "eng": {
+          "tokenizer": "sarvam1",
+          "split": "devtest",
+          "lang": "eng",
+          "tokens_per_sentence": 31.05,
+          "tokens_per_word": 1.435,
+          "tokens_per_grapheme": 0.238,
+          "tokens_per_byte": 0.238,
+          "words_per_sentence": 21.64,
+          "graphemes_per_sentence": 130.4,
+          "bytes_per_sentence": 130.5,
+          "tokens_total": 31422
+        },
+        "hin": {
+          "tokenizer": "sarvam1",
+          "split": "devtest",
+          "lang": "hin",
+          "tokens_per_sentence": 35.51,
+          "tokens_per_word": 1.401,
+          "tokens_per_grapheme": 0.418,
+          "tokens_per_byte": 0.107,
+          "words_per_sentence": 25.34,
+          "graphemes_per_sentence": 84.9,
+          "bytes_per_sentence": 333.1,
+          "tokens_total": 35938
+        },
+        "kan": {
+          "tokenizer": "sarvam1",
+          "split": "devtest",
+          "lang": "kan",
+          "tokens_per_sentence": 37.74,
+          "tokens_per_word": 2.372,
+          "tokens_per_grapheme": 0.423,
+          "tokens_per_byte": 0.102,
+          "words_per_sentence": 15.91,
+          "graphemes_per_sentence": 89.3,
+          "bytes_per_sentence": 370.9,
+          "tokens_total": 38190
+        },
+        "tam": {
+          "tokenizer": "sarvam1",
+          "split": "devtest",
+          "lang": "tam",
+          "tokens_per_sentence": 35.96,
+          "tokens_per_word": 2.169,
+          "tokens_per_grapheme": 0.365,
+          "tokens_per_byte": 0.086,
+          "words_per_sentence": 16.58,
+          "graphemes_per_sentence": 98.5,
+          "bytes_per_sentence": 416.6,
+          "tokens_total": 36390
+        },
+        "tel": {
+          "tokenizer": "sarvam1",
+          "split": "devtest",
+          "lang": "tel",
+          "tokens_per_sentence": 35.8,
+          "tokens_per_word": 2.139,
+          "tokens_per_grapheme": 0.473,
+          "tokens_per_byte": 0.102,
+          "words_per_sentence": 16.74,
+          "graphemes_per_sentence": 75.7,
+          "bytes_per_sentence": 349.5,
+          "tokens_total": 36228
+        },
+        "mal": {
+          "tokenizer": "sarvam1",
+          "split": "devtest",
+          "lang": "mal",
+          "tokens_per_sentence": 42.12,
+          "tokens_per_word": 2.855,
+          "tokens_per_grapheme": 0.537,
+          "tokens_per_byte": 0.104,
+          "words_per_sentence": 14.75,
+          "graphemes_per_sentence": 78.5,
+          "bytes_per_sentence": 406.9,
+          "tokens_total": 42626
+        }
+      },
+      "multiplier_vs_eng": {
+        "eng": {
+          "per_sentence": 1.0,
+          "per_sentence_ci95": [
+            1.0,
+            1.0
+          ],
+          "per_word": 1.0
+        },
+        "hin": {
+          "per_sentence": 1.144,
+          "per_sentence_ci95": [
+            1.111,
+            1.181
+          ],
+          "per_word": 0.976
+        },
+        "kan": {
+          "per_sentence": 1.215,
+          "per_sentence_ci95": [
+            1.177,
+            1.257
+          ],
+          "per_word": 1.653
+        },
+        "tam": {
+          "per_sentence": 1.158,
+          "per_sentence_ci95": [
+            1.123,
+            1.195
+          ],
+          "per_word": 1.511
+        },
+        "tel": {
+          "per_sentence": 1.153,
+          "per_sentence_ci95": [
+            1.116,
+            1.191
+          ],
+          "per_word": 1.491
+        },
+        "mal": {
+          "per_sentence": 1.357,
+          "per_sentence_ci95": [
+            1.314,
+            1.4
+          ],
+          "per_word": 1.99
+        }
+      }
+    }
+  }
+}
