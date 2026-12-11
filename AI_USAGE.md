@@ -1,69 +1,27 @@
 # AI_USAGE
 
-> **Status: placeholder.** Labdhi is writing this herself. Replace this file (and delete this line) before submitting.
+I used an AI assistant for most of the code in this repo, and for a lot of the first-draft prose. Here is how I worked, and where it was wrong.
 
+How I worked: spec first, code second. Before any code existed I wrote the spec for each part - what had to be measured, which tokenizers were in scope, which denominator holds content constant, what each table had to contain, and what the memo had to decide. The assistant wrote code against that spec. When its output contradicted the spec, or contradicted its own numbers, I rejected it and sent it back. Work went in phases, so each stage was reviewable on its own rather than one dump at the end.
 
-Required by the brief: where AI helped, and where it misled. Written plainly.
+That is also why the flaws below were catchable: almost every one showed up as a number disagreeing with another number, not as code I could not read.
 
-> **Labdhi — read this before you submit and change anything that is not accurate
-> for you.** It is written to describe the work as it actually happened; if your
-> own split of the work differs, say so, because the defense session is where this
-> file gets tested.
+Where it helped: the tokenizer registry, the bootstrap, the plotting, the CSV and JSON plumbing. None of that is the interesting part of the submission.
 
-## Where AI helped
+Where it was wrong, and what caught it:
 
-- **Scaffolding and boilerplate.** The tokenizer registry, the bootstrap CI, the
-  CSV/JSON writers and the matplotlib figures were written by an AI assistant. I
-  reviewed them and they are not the interesting part of the submission.
-- **Speed on the boring parts.** Generating the audit harness that runs one
-  experiment per candidate flaw, so that "measure it" was cheaper than "guess it".
-- **Wording.** The prose in `results/A2_audit.md` and `A3_analysis.md` is generated
-  by `render_report.py` from the result JSON, so numbers in the write-up cannot
-  drift from the numbers in the results.
+1. It guessed two download URLs for FLORES from memory. Both 404'd. The real distribution is Meta's NLLB tarball. Nothing was written from the guessed paths, but that is exactly the failure mode the brief punishes.
 
-## Where it was wrong, or where I had to catch it
+2. The first corrected table printed mT5's Hindi multiplier as 1.98x while its own 95% CI said [1.54, 1.63], a point estimate outside its own interval. The cause was dividing by the wrong baseline for every tokenizer except the first. I only caught it because the CI and the point estimate disagreed, which is the argument for computing CIs at all.
 
-These are the entries worth reading, because they are the ones that changed the
-submission:
+3. It wrote the split(" ") bug up as +0.01% on FLORES. That was true of the Hindi/English ratio and false for Kannada, where 208 lines are affected and the effect is +2.34%. Every number in the write-ups is now generated from the results file rather than from a summary of it.
 
-1. **Guessed download URLs.** The first attempt to fetch FLORES-200 used two
-   `raw.githubusercontent.com` paths that were reconstructed from memory. Both were
-   404. The real distribution is Meta's NLLB tarball. Nothing was written up from
-   the guessed paths, but it is the exact failure mode the brief warns about.
-2. **A point estimate outside its own confidence interval.** The first corrected
-   table printed mT5's Hindi multiplier as 1.98× while its own 95% CI read
-   [1.54, 1.63]. Cause: the per-sentence ratio was divided by the wrong baseline
-   (gpt2's English row) for every tokenizer except the first. Caught because the CI
-   and the point estimate disagreed, then fixed. If the CIs had not been computed,
-   that table would have shipped wrong.
-3. **Overstated a small bug in one direction.** A first draft of the `split(" ")`
-   write-up said the effect was "+0.01% on FLORES" — true of the Hindi/English
-   ratio, false for Kannada, which has 208 affected lines and moves +2.34%. The
-   fix was to generate that sentence from the results file rather than from memory.
-4. **A conceptual misread of my own.** `tok/char > 1` looked like a double-counting
-   bug in the script. It is not: it is byte fallback, and the measurement that
-   settled it (single-byte token share: 98% of gpt2's Kannada tokens) is now the
-   evidence that the report's causal claim is backwards.
-5. **A confidently wrong assumption about tokenizers.** "Multilingual" was assumed
-   to mean "good for Indic". mT5 is multilingual and lands at 1.58× for Hindi while
-   an Indic-focused 68k-vocab tokenizer lands at 1.14×. The tokenizer set was
-   widened because of that.
-6. **A unit reading that had to be justified, not assumed.** GB vs GiB changes the
-   predicted concurrency from 25 to 28 sequences. The decimal reading was adopted
-   because it reproduces the logged `kv_cache_util` (0.933 vs 0.82 at batch 24) —
-   not because it looked more likely.
+4. It read tok/char above 1 as a double-counting bug. It is not, it is byte fallback, and the measurement that settled it (98% of gpt2's Kannada tokens are single bytes, against 5.8% under o200k) became the evidence that REPORT_v0's causal claim is backwards.
 
-## What I would not defend
+5. It assumed "multilingual" meant "good for Indic". mT5 is multilingual and sits at 1.58x for Hindi, an Indic-focused tokenizer sits at 1.14x. That assumption is why the tokenizer set is six and not three.
 
-- The corpus caveat in `partA/memo_A4.md` is the honest limit of Part A: FLORES is
-  Wikipedia/news input text. Any production number derived from it is an input-side
-  floor.
-- `partC/memo.md` rests on assumptions about model size and reviewer speed that are
-  stated as assumptions (A1–A5 in that memo) and are not measured. The arithmetic
-  is checkable; the inputs to it are guesses, and the memo says which.
+6. It assumed "24 GB" in the model spec. Reading it as GiB predicts 28 concurrent sequences, the log only fits the decimal reading (0.933 against 0.82 at batch 24). I took decimal because the log says so, not because it looked more likely.
 
-## What is mine
+7. Its first figure had a legend sitting on top of the tallest bar. The numbers were right and the chart was unreadable.
 
-The direction of the audit, the choice to price each flaw instead of listing them,
-the denominator argument, the routing recommendation, and the Part C decision are
-my own judgments. The number-crunching and much of the prose scaffolding are not.
+What I decided: to price every flaw instead of listing them, that per-parallel-sentence is the only denominator that holds content constant, that the tokenizer has to be chosen before any routing rule is written, and the Part C recommendation. The code is mostly the assistant's. Those calls, and the spec it was built against, are mine.
